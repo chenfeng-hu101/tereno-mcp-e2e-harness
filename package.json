@@ -1,0 +1,26 @@
+{
+  "name": "tereno-mcp-e2e-harness",
+  "version": "0.1.0",
+  "description": "End-to-end verification and DX audit harness for tereno-mcp over stdio, EIP-712 AgentAction signing, Base mainnet BYO-compute, and zero-USDC credit redemption.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "verify:byo": "tsx src/runE2E.ts --mode=byo",
+    "verify:sponsored": "tsx src/runE2E.ts --mode=sponsored",
+    "audit:feed": "tsx src/runE2E.ts --audit-only"
+  },
+  "dependencies": {
+    "tereno-mcp": "^0.2.0",
+    "viem": "^2.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
